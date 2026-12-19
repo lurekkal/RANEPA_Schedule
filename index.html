@@ -3,39 +3,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Расписание — Экономическая безопасность</title>
-  <meta name="description" content="Расписание занятий группы ЭБ-5-23-01/02 РАНХиГС СПб">
-  <meta name="theme-color" content="#092D27">
+  <meta name="description" content="Расписание занятий групп ЭБ-5-23-01 и ЭБ-5-23-02 Президентской академии в Санкт-Петербурге.">
+  <meta name="theme-color" content="#071B17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Расписание">
+  <title>Расписание · Экономическая безопасность</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23092D27'/%3E%3Cpath d='M50 14 80 28v22c0 19-12 30-30 38C32 80 20 69 20 50V28z' fill='none' stroke='%23C5A45A' stroke-width='4'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='38' font-weight='bold' fill='%23F1F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer">
-      <div class="mark">Р</div><div><strong>РАСПИСАНИЕ</strong><small>Экономическая безопасность · ЭБ-5-23-01/02</small></div>
-    </a>
-    <div class="top-actions"><button id="deviceToggle" class="mode-toggle" aria-pressed="false">Вид: Авто</button><a class="source" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer">Сайт вуза ↗</a></div>
-  </header>
-  <main>
-    <section class="hero"><div><p class="eyebrow">УЧЕБНЫЙ КАЛЕНДАРЬ</p><h1>Учебный ритм.<br><span>Под контролем.</span></h1><p class="muted">Занятия, аттестации, преподаватели и аудитории — в едином календаре.</p></div>
-      <div class="status"><div class="pulse"></div><div><b id="statusText">Загружаю данные…</b><small id="checkedAt">Проверяем состояние расписания</small></div></div>
-    </section>
-    <div class="changebar"><div class="changeicon">↻</div><div class="changebody"><b>Последнее обнаруженное изменение</b><p id="changeText">Загружаю историю изменений…</p></div><button id="refreshBtn" class="outline" title="Обновить экран" aria-label="Обновить экран">↻</button></div>
-    <div class="modebar" role="tablist" aria-label="Режим просмотра"><button id="classesMode" class="mode-tab active" role="tab" aria-pressed="true">Занятия</button><button id="sessionMode" class="mode-tab" role="tab" aria-pressed="false">Сессия</button></div>
-    <div id="sessionNotice" class="session-notice" hidden></div>
-    <div class="toolbar">
-      <div class="switcher" role="tablist" aria-label="Вид расписания"><button class="view active" data-view="week" role="tab" aria-pressed="true">Неделя</button><button class="view" data-view="month" role="tab" aria-pressed="false">Месяц</button><button class="view" data-view="list" role="tab" aria-pressed="false">Список</button></div>
-      <div class="nav"><button id="prev" class="outline" aria-label="Предыдущий период">←</button><strong id="periodTitle">Загрузка…</strong><button id="next" class="outline" aria-label="Следующий период">→</button><button id="today" class="today">Сегодня</button></div>
-      <div class="actions"><select id="group" aria-label="Фильтр по группе"><option value="all">Обе группы</option><option value="ЭБ-5-23-01">ЭБ-5-23-01</option><option value="ЭБ-5-23-02">ЭБ-5-23-02</option></select><button id="ics" class="primary">Экспорт .ics</button></div>
-    </div>
-    <div id="calendar" class="calendar"></div>
-    <section class="history"><div><p class="eyebrow">МОНИТОРИНГ ИЗМЕНЕНИЙ</p><h2>Журнал расписания</h2><p class="muted">История изменений формируется автоматически при проверке официального источника.</p></div><div id="historyList" class="historylist"><div class="historyitem"><b>Загружаю…</b></div></div></section>
-  </main>
-  <footer><span>Источник: Президентская академия в Санкт-Петербурге</span><span>Автообновление · время указано по Москве</span></footer>
+  <div class="app-shell">
+    <header class="top">
+      <a class="brand" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer" aria-label="Официальное расписание РАНХиГС">
+        <span class="brand-emblem" aria-hidden="true"><span>Р</span></span>
+        <span class="brand-copy">
+          <strong>УЧЕБНЫЙ КАЛЕНДАРЬ</strong>
+          <small>Экономическая безопасность · Санкт-Петербург</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <span class="top-caption">ЭБ-5-23-01 <i></i> ЭБ-5-23-02</span>
+        <button id="deviceToggle" class="mode-toggle" type="button" aria-pressed="false">Вид: Авто</button>
+        <a class="source" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer">Официальный источник <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> ПЛАНИРОВАНИЕ · ОБУЧЕНИЕ · КОНТРОЛЬ</p>
+          <h1>Расписание<br><em>на каждый день.</em></h1>
+          <p class="intro-description">Занятия, преподаватели, аудитории и аттестации — собраны в одном месте.</p>
+        </div>
+        <aside class="status-card" aria-live="polite">
+          <div class="status-card-top"><span class="status-indicator"></span><span class="status-label">СОСТОЯНИЕ ИСТОЧНИКА</span></div>
+          <b id="statusText">Загружаю данные…</b>
+          <small id="checkedAt">Проверяем состояние расписания</small>
+          <div class="status-divider"></div>
+          <div class="status-foot"><span class="status-foot-mark">↻</span><span>Автоматическая проверка расписания</span></div>
+        </aside>
+      </section>
+
+      <section class="changebar" aria-label="Последнее изменение расписания">
+        <div class="change-symbol" aria-hidden="true">↻</div>
+        <div class="changebody">
+          <span class="micro-label">МОНИТОРИНГ ИЗМЕНЕНИЙ</span>
+          <b>Последнее обнаруженное изменение</b>
+          <p id="changeText">Загружаю историю изменений…</p>
+        </div>
+        <button id="refreshBtn" class="icon-button outline" type="button" title="Обновить экран" aria-label="Обновить экран">↻</button>
+      </section>
+
+      <section class="schedule-section" aria-label="Календарь расписания">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ВАШ УЧЕБНЫЙ ПЛАН</p>
+            <h2>Календарь</h2>
+          </div>
+          <div class="modebar" role="tablist" aria-label="Режим расписания">
+            <button id="classesMode" class="mode-tab active" type="button" role="tab" aria-pressed="true"><span class="tab-dot"></span>Занятия</button>
+            <button id="sessionMode" class="mode-tab" type="button" role="tab" aria-pressed="false"><span class="tab-dot"></span>Сессия</button>
+          </div>
+        </div>
+
+        <div id="sessionNotice" class="session-notice" hidden></div>
+
+        <div class="calendar-panel">
+          <div class="toolbar">
+            <div class="switcher" role="tablist" aria-label="Представление календаря">
+              <button class="view active" data-view="week" type="button" role="tab" aria-pressed="true">Неделя</button>
+              <button class="view" data-view="month" type="button" role="tab" aria-pressed="false">Месяц</button>
+              <button class="view" data-view="list" type="button" role="tab" aria-pressed="false">Список</button>
+            </div>
+            <div class="nav" aria-label="Навигация по календарю">
+              <button id="prev" class="outline nav-arrow" type="button" aria-label="Предыдущий период">←</button>
+              <strong id="periodTitle">Загрузка…</strong>
+              <button id="next" class="outline nav-arrow" type="button" aria-label="Следующий период">→</button>
+              <button id="today" class="today" type="button">Сегодня</button>
+            </div>
+            <div class="actions">
+              <label class="select-wrap">
+                <span class="sr-only">Группа</span>
+                <select id="group" aria-label="Фильтр по группе">
+                  <option value="all">Обе группы</option>
+                  <option value="ЭБ-5-23-01">ЭБ-5-23-01</option>
+                  <option value="ЭБ-5-23-02">ЭБ-5-23-02</option>
+                </select>
+              </label>
+              <button id="ics" class="primary" type="button"><span aria-hidden="true">↓</span> Экспорт .ics</button>
+            </div>
+          </div>
+          <div id="calendar" class="calendar"></div>
+          <div class="calendar-legend">
+            <span><i class="legend-dot green"></i> Учебные занятия</span>
+            <span><i class="legend-dot gold"></i> Аттестации и особые события</span>
+            <span class="legend-note">Время — московское</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="history">
+        <div class="history-intro">
+          <p class="eyebrow">ПРОВЕРКА ИСТОЧНИКА</p>
+          <h2>Журнал<br><em>изменений.</em></h2>
+          <p class="muted">Здесь отображаются изменения, которые автоматическая проверка обнаружила в официальном расписании.</p>
+        </div>
+        <div id="historyList" class="historylist">
+          <div class="historyitem"><b>Загружаю историю…</b></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand"><span class="footer-mark">Р</span><span>Расписание · Экономическая безопасность</span></div>
+      <div class="footer-meta"><span>Президентская академия · Санкт-Петербург</span><span>Данные обновляются автоматически</span></div>
+    </footer>
+  </div>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
