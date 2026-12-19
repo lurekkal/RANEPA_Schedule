@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Расписание">
-  <link rel="manifest" href="/manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23092D27'/%3E%3Cpath d='M50 14 80 28v22c0 19-12 30-30 38C32 80 20 69 20 50V28z' fill='none' stroke='%23C5A45A' stroke-width='4'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='38' font-weight='bold' fill='%23F1F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="top">
@@ -36,6 +36,14 @@
     <section class="history"><div><p class="eyebrow">МОНИТОРИНГ ИЗМЕНЕНИЙ</p><h2>Журнал расписания</h2><p class="muted">История изменений формируется автоматически при проверке официального источника.</p></div><div id="historyList" class="historylist"><div class="historyitem"><b>Загружаю…</b></div></div></section>
   </main>
   <footer><span>Источник: Президентская академия в Санкт-Петербурге</span><span>Автообновление · время указано по Москве</span></footer>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(err=>console.warn('SW регистрация не удалась:',err));});}</script>
-  <script src="app.js"></script>
-</body></html>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(err => console.warn('SW регистрация не удалась:', err));
+      });
+    }
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>
