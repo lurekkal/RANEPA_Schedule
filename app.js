@@ -39,7 +39,9 @@ function setStatus() {
         ? `${new Date(m.last_changed).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК). ${m.change_summary || 'Обнаружено изменение расписания.'}`
         : 'Изменения пока не зафиксированы. Дата появится после первого отличия от предыдущей версии.';
 
-    const hist = data.history || [];
+    // История хранится скриптом в data.meta.history.
+    // data.history оставлен как запасной вариант для старых JSON-файлов.
+    const hist = data.meta?.history || data.history || [];
     $('#historyList').innerHTML = hist.length
         ? hist.slice(0, 8).map(h => `
             <div class="historyitem">
