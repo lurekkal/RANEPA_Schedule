@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v8-force-event-format';
+const CACHE_NAME = 'ranepa-schedule-v9-six-day-calendar';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
