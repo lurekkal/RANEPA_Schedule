@@ -29,12 +29,18 @@ function shownEvents() {
 
 function setStatus() {
     const m = data.meta || {};
-    $('#checkedAt').textContent = m.last_checked
-        ? `Проверено: ${new Date(m.last_checked).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК)`
-        : 'Пока не было успешной проверки';
-    $('#statusText').textContent = m.error
-        ? (m.check_summary || 'Проверка расписания — Ошибка проверки')
-        : (m.check_summary || (m.last_checked ? 'Источник проверен' : 'Ожидается первая проверка'));
+    const checkedAt = $('#checkedAt');
+    const statusText = $('#statusText');
+    if (checkedAt) {
+        checkedAt.textContent = m.last_checked
+            ? `Проверено: ${new Date(m.last_checked).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК)`
+            : 'Пока не было успешной проверки';
+    }
+    if (statusText) {
+        statusText.textContent = m.error
+            ? (m.check_summary || 'Проверка расписания — Ошибка проверки')
+            : (m.check_summary || (m.last_checked ? 'Источник проверен' : 'Ожидается первая проверка'));
+    }
     $('#changeText').textContent = m.last_changed
         ? `${new Date(m.last_changed).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК). ${m.change_summary || 'Обнаружено изменение расписания.'}`
         : 'Изменения пока не зафиксированы. Дата появится после первого отличия от предыдущей версии.';

@@ -72,30 +72,10 @@ a { color: inherit; }
 .mode-toggle { color: var(--muted); }
 .mode-toggle:hover, .outline:hover, .nav-arrow:hover { border-color: rgba(197,164,90,.48); color: var(--gold-light); }
 
-main { width: min(1280px, 100%); margin: 0 auto; padding: 43px 28px 40px; }
-.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; margin-bottom: 29px; }
+main { width: min(1280px, 100%); margin: 0 auto; padding: 28px 28px 40px; }
 .eyebrow { margin: 0 0 13px; color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
-.eyebrow-line { display: inline-block; width: 22px; height: 1px; margin: 0 8px 3px 0; background: var(--gold); }
-.intro h1 { margin: 0; font: 800 clamp(38px, 5vw, 61px)/1.04 Manrope; letter-spacing: -2.7px; }
-.intro h1 em, .history h2 em { color: var(--green-bright); font-style: normal; }
-.intro-description { max-width: 480px; margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.status-card {
-  width: 300px; flex: 0 0 300px; padding: 17px 19px 15px;
-  border: 1px solid rgba(131,179,154,.25); border-radius: 15px;
-  background: linear-gradient(135deg, rgba(18,54,44,.94), rgba(10,33,28,.94));
-  box-shadow: 0 20px 55px #0002;
-}
-.status-card-top { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
-.status-indicator { width: 7px; height: 7px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 0 4px rgba(131,179,154,.12); }
-.status-label, .micro-label { color: var(--gold); font-size: 8px; font-weight: 700; letter-spacing: 1.55px; }
-.status-card > b { display: block; font-size: 12px; }
-.status-card > small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
-.status-divider { height: 1px; margin: 14px 0 11px; background: var(--line); }
-.status-foot { display: flex; align-items: center; gap: 8px; color: var(--muted-dim); font-size: 9px; }
-.status-foot-mark { color: var(--gold-light); font-size: 15px; }
-
 .changebar {
-  display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 42px;
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 28px;
   border: 1px solid var(--line); border-radius: 14px;
   background: linear-gradient(100deg, rgba(18,54,44,.82), rgba(11,35,29,.92));
 }
@@ -106,6 +86,7 @@ main { width: min(1280px, 100%); margin: 0 auto; padding: 43px 28px 40px; }
 }
 .changebody { min-width: 0; flex: 1; }
 .changebody .micro-label { display: block; margin-bottom: 5px; }
+.micro-label { color: var(--gold); font-size: 8px; font-weight: 700; letter-spacing: 1.55px; }
 .changebody b { font-size: 11px; }
 .changebody p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
 
@@ -248,12 +229,8 @@ body.force-desktop .daycol { min-height: 310px; }
   .top-actions { gap: 7px; flex-direction: column; align-items: flex-end; }
   .top-caption, .source { display: none; }
   .mode-toggle { padding: 7px 9px; font-size: 9px; }
-  main { padding: 28px 12px 30px; }
-  .intro { flex-direction: column; align-items: stretch; gap: 17px; margin-bottom: 21px; }
-  .intro h1 { font-size: clamp(37px, 10vw, 49px); letter-spacing: -1.9px; }
-  .intro-description { margin-top: 10px; font-size: 11px; }
-  .status-card { width: 100%; flex-basis: auto; }
-  .changebar { gap: 10px; padding: 12px; margin-bottom: 33px; }
+  main { padding: 20px 12px 30px; }
+  .changebar { gap: 10px; padding: 12px; margin-bottom: 23px; }
   .change-symbol { width: 33px; height: 33px; }
   .changebody b { font-size: 10px; }
   .changebody p { font-size: 9px; }
