@@ -346,3 +346,63 @@ body.force-desktop .daycol { min-height:320px; }
 .event.format-online:not(.weekend-event) .format-label { color:#91C8D5 !important; }
 .event.format-unknown:not(.weekend-event) .format-label { color:#E4CE91 !important; }
 .event.format-inperson:not(.weekend-event) .format-label { color:#B5D2BC !important; }
+
+
+/* Компактная раскрывающаяся история изменений */
+.history {
+  display:block;
+  margin:34px 0 28px;
+}
+.history-accordion {
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:rgba(8,31,24,.76);
+}
+.history-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:17px 20px;
+  cursor:pointer;
+  list-style:none;
+}
+.history-summary::-webkit-details-marker { display:none; }
+.history-summary::marker { content:""; }
+.history-summary-copy { display:flex; flex-direction:column; gap:5px; min-width:0; }
+.history-summary-copy .eyebrow { margin:0; }
+.history-summary-copy strong { color:var(--text); font:800 17px/1.25 Manrope; }
+.history-summary-copy small { color:var(--muted); font-size:10px; line-height:1.5; }
+.history-toggle {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:700;
+}
+.history-toggle b {
+  display:grid;
+  width:28px;
+  height:28px;
+  place-items:center;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  font-size:17px;
+  transition:transform .18s ease;
+}
+.history-accordion[open] .history-toggle b { transform:rotate(180deg); }
+.history-summary:hover { background:rgba(19,58,44,.3); }
+.history-accordion .historylist { border:0; border-top:1px solid var(--line); border-radius:0; }
+.history-accordion:not([open]) .historylist { display:none; }
+.history-accordion .historyitem { padding:13px 20px; }
+@media (max-width:680px) {
+  .history { margin:24px 0 20px; }
+  .history-summary { padding:15px; }
+  .history-summary-copy strong { font-size:15px; }
+  .history-summary-copy small { max-width:230px; }
+  .history-toggle { gap:7px; }
+  .history-toggle span { font-size:9px; }
+}
