@@ -135,10 +135,10 @@ function renderWeek(cal, events) {
     const start = new Date(cursor);
     start.setDate(start.getDate() - (start.getDay() + 6) % 7);
     const end = new Date(start);
-    end.setDate(end.getDate() + 6);
+    end.setDate(end.getDate() + 5);
     $('#periodTitle').textContent = `${start.getDate()} ${MONTHS[start.getMonth()]} — ${end.getDate()} ${MONTHS[end.getMonth()]} ${end.getFullYear()}`;
 
-    cal.innerHTML = `<div class="weekgrid">${Array.from({ length: 7 }, (_, i) => {
+    cal.innerHTML = `<div class="weekgrid">${Array.from({ length: 6 }, (_, i) => {
         let d = new Date(start);
         d.setDate(d.getDate() + i);
         let list = events.filter(e => e.date === dateKey(d));
@@ -158,10 +158,12 @@ function renderMonth(cal, events) {
     const start = new Date(first);
     start.setDate(1 - offset);
 
-    let html = WD.slice(1).concat(WD[0]).map(x => `<div class="monthlabel">${x}</div>`).join('');
-    for (let i = 0; i < 42; i++) {
+    let html = WD.slice(1).map(x => `<div class="monthlabel">${x}</div>`).join('');
+    for (let i = 0, rendered = 0; i < 42 && rendered < 36; i++) {
         let d = new Date(start);
         d.setDate(start.getDate() + i);
+        if (d.getDay() === 0) continue;
+        rendered++;
         let list = events.filter(e => e.date === dateKey(d));
         const isWeekend = [0, 6].includes(d.getDay());
         const isPast = dateKey(d) < dateKey(new Date());
@@ -182,8 +184,8 @@ function renderList(cal, events) {
     const rangeStart = new Date(cursor);
     rangeStart.setDate(rangeStart.getDate() - (rangeStart.getDay() + 6) % 7);
     const rangeEnd = new Date(rangeStart);
-    rangeEnd.setDate(rangeEnd.getDate() + 6);
-    const visible = keys.filter(k => parseDate(k) >= rangeStart && parseDate(k) <= rangeEnd);
+    rangeEnd.setDate(rangeEnd.getDate() + 5);
+    const visible = keys.filter(k => parseDate(k).getDay() !== 0 && parseDate(k) >= rangeStart && parseDate(k) <= rangeEnd);
     $('#periodTitle').textContent = `Список · ${fmtDate(rangeStart)} — ${fmtDate(rangeEnd)}`;
     cal.innerHTML = visible.length
         ? visible.map(k => {
