@@ -30,16 +30,6 @@
     </header>
 
     <main>
-      <section class="changebar" aria-label="Последнее изменение расписания">
-        <div class="change-symbol" aria-hidden="true">↻</div>
-        <div class="changebody">
-          <span class="micro-label">МОНИТОРИНГ ИЗМЕНЕНИЙ</span>
-          <b>Последнее обнаруженное изменение</b>
-          <p id="changeText">Загружаю историю изменений…</p>
-        </div>
-        <button id="refreshBtn" class="icon-button outline" type="button" title="Обновить экран" aria-label="Обновить экран">↻</button>
-      </section>
-
       <section class="schedule-section" aria-label="Календарь расписания">
         <div class="section-heading">
           <div>
@@ -90,15 +80,20 @@
         </div>
       </section>
 
-      <section class="history">
-        <div class="history-intro">
-          <p class="eyebrow">ПРОВЕРКА ИСТОЧНИКА</p>
-          <h2>Журнал<br><em>изменений.</em></h2>
-          <p class="muted">Здесь отображаются изменения, которые автоматическая проверка обнаружила в официальном расписании.</p>
-        </div>
-        <div id="historyList" class="historylist">
-          <div class="historyitem"><b>Загружаю историю…</b></div>
-        </div>
+      <section class="history" aria-label="История изменений">
+        <details class="history-accordion">
+          <summary class="history-summary">
+            <span class="history-summary-copy">
+              <span class="eyebrow">ЖУРНАЛ ОБНОВЛЕНИЙ</span>
+              <strong>История изменений</strong>
+              <small>Изменения, обнаруженные при проверке расписания</small>
+            </span>
+            <span class="history-toggle" aria-hidden="true"><span>Открыть</span><b>⌄</b></span>
+          </summary>
+          <div id="historyList" class="historylist">
+            <div class="historyitem"><b>Загружаю историю…</b></div>
+          </div>
+        </details>
       </section>
     </main>
 
