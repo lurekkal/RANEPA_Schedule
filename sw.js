@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v4-customs-redesign';
+const CACHE_NAME = 'ranepa-schedule-v5-heraldic-emblem';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   'app.js',
   'styles.css',
   'manifest.json',
+  'assets/site-emblem.jpg',
   'data/schedule.json',
   'data/session.json'
 ].map(path => new URL(path, BASE_URL).href);

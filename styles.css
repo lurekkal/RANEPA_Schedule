@@ -46,13 +46,11 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid
 }
 .brand { display:flex; align-items:center; gap:14px; min-width:0; text-decoration:none; }
 .brand-emblem {
-  position:relative; width:46px; height:46px; flex:0 0 auto; display:grid; place-items:center;
-  border:1px solid rgba(197,164,90,.62); border-radius:14px 14px 17px 17px;
-  background: linear-gradient(145deg, #1B4A38, #0A251D);
-  box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 24px #0004;
+  position:relative; width:50px; height:50px; flex:0 0 auto; display:grid; place-items:center;
+  overflow:hidden; border:1px solid rgba(197,164,90,.62); border-radius:13px;
+  background:#061712; box-shadow:inset 0 1px rgba(255,255,255,.08), 0 8px 24px #0004;
 }
-.brand-emblem:before { content:""; position:absolute; inset:5px; border:1px solid rgba(197,164,90,.25); border-radius:10px 10px 13px 13px; }
-.brand-emblem span { position:relative; color:var(--gold-light); font:800 24px Manrope; }
+.brand-emblem img { display:block; width:100%; height:100%; object-fit:cover; }
 .brand-copy strong { display:block; font:800 11px Manrope; letter-spacing:1.9px; }
 .brand-copy small { display:block; margin-top:5px; color:var(--muted); font-size:10px; letter-spacing:.15px; }
 .top-actions { display:flex; align-items:center; gap:18px; }
@@ -236,8 +234,7 @@ body.force-desktop .daycol { min-height:320px; }
 @media (max-width: 680px) {
   .top { position:relative; min-height:66px; padding:10px 13px; }
   .brand { gap:9px; }
-  .brand-emblem { width:38px; height:38px; border-radius:12px; }
-  .brand-emblem span { font-size:21px; }
+  .brand-emblem { width:42px; height:42px; border-radius:11px; }
   .brand-copy strong { font-size:9px; letter-spacing:1.2px; }
   .brand-copy small { max-width:185px; font-size:8px; line-height:1.35; }
   .top-actions { gap:6px; flex-direction:column; align-items:flex-end; }
