@@ -80,21 +80,26 @@
         </div>
       </section>
 
-      <section class="history" aria-label="История изменений">
-        <details class="history-accordion">
-          <summary class="history-summary">
-            <span class="history-summary-copy">
-              <span class="eyebrow">ЖУРНАЛ ОБНОВЛЕНИЙ</span>
-              <strong>История изменений</strong>
-              <small>Изменения, обнаруженные при проверке расписания</small>
-            </span>
-            <span class="history-toggle" aria-hidden="true"><span>Открыть</span><b>⌄</b></span>
-          </summary>
-          <div id="historyList" class="historylist">
-            <div class="historyitem"><b>Загружаю историю…</b></div>
+      <div class="history-launch">
+        <button id="openHistory" class="history-open-button" type="button" aria-haspopup="dialog" aria-controls="historyDialog">
+          <span class="history-open-icon" aria-hidden="true">↻</span>
+          <span>Открыть историю изменений</span>
+          <span class="history-open-chevron" aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyDialogTitle">
+        <div class="history-dialog-head">
+          <div>
+            <p class="eyebrow">ЖУРНАЛ ОБНОВЛЕНИЙ</p>
+            <h2 id="historyDialogTitle">История изменений</h2>
+            <p>Изменения, обнаруженные при проверке расписания.</p>
           </div>
-        </details>
-      </section>
+          <button id="closeHistory" class="history-close-button" type="button" aria-label="Закрыть историю">×</button>
+        </div>
+        <div id="historyList" class="historylist">
+          <div class="historyitem"><b>Загружаю историю…</b></div>
+        </div>
+      </dialog>
     </main>
 
     <footer>
