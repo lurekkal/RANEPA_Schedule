@@ -316,3 +316,14 @@ body.force-desktop .daycol { min-height:320px; }
   .format-label { font-size:9px; }
   .calendar-legend { gap:8px 11px; }
 }
+
+/* More explicit labels in month view */
+.monthnum-wrap { display:flex; align-items:center; gap:5px; }
+.month-day-tag { display:inline-flex; align-items:center; padding:1px 4px; border:1px solid rgba(180,108,131,.55); border-radius:4px; color:#E7B8C6; background:rgba(72,36,50,.72); font-size:8px; font-weight:800; letter-spacing:.04em; }
+.monthcell.weekend-day { box-shadow:inset 0 2px 0 rgba(180,108,131,.72); }
+.minievent { display:flex; align-items:flex-start; gap:4px; }
+.mini-format-icon { flex:0 0 auto; font-size:10px; line-height:1.35; }
+.minievent.format-inperson .mini-format-icon { color:#B5D2BC; }
+.minievent.format-online .mini-format-icon { color:#91C8D5; }
+.minievent.format-unknown .mini-format-icon { color:#E4CE91; }
+.monthcell.weekend-day .minievent .mini-format-icon { color:#F1DDE3; }

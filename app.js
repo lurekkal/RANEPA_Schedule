@@ -165,9 +165,10 @@ function renderMonth(cal, events) {
         let list = events.filter(e => e.date === dateKey(d));
         const isWeekend = [0, 6].includes(d.getDay());
         const isPast = dateKey(d) < dateKey(new Date());
+        const dayTag = isWeekend ? (d.getDay() === 6 ? 'СБ' : 'ВС') : '';
         html += `<div class="monthcell ${d.getMonth() !== cursor.getMonth() ? 'dim' : ''} ${isWeekend ? 'weekend-day' : ''} ${isPast ? 'past-day' : ''}">
-            <div class="monthnum ${sameDay(d, new Date()) ? 'todaynum' : ''} ${isWeekend ? 'weekend-num' : ''}">${d.getDate()}</div>
-            ${list.slice(0, 3).map(e => `<div class="minievent format-${eventFormat(e).key} ${isWeekend ? 'weekend-mini' : ''}">${esc(e.start)} ${esc(e.subject)}</div>`).join('')}
+            <div class="monthnum-wrap"><div class="monthnum ${sameDay(d, new Date()) ? 'todaynum' : ''} ${isWeekend ? 'weekend-num' : ''}">${d.getDate()}</div>${dayTag ? `<span class="month-day-tag">${dayTag}</span>` : ''}</div>
+            ${list.slice(0, 3).map(e => { const f = eventFormat(e); return `<div title="${esc(f.label)}" class="minievent format-${f.key} ${isWeekend ? 'weekend-mini' : ''}"><span class="mini-format-icon">${f.icon}</span>${esc(e.start)} ${esc(e.subject)}</div>`; }).join('')}
             ${list.length > 3 ? `<div class="minievent">+ ещё ${list.length - 3}</div>` : ''}
         </div>`;
     }
