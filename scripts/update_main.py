@@ -25,12 +25,12 @@ def now():
 
 
 def clean(value):
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 
 def extract_days(html):
     """Extract the JSON-compatible days array embedded in the schedule component."""
-    marker = re.search(r'"days"\\s*:', html)
+    marker = re.search(r'"days"\s*:', html)
     if not marker:
         raise RuntimeError("В HTML не найден встроенный массив schedule.days")
 
@@ -46,7 +46,7 @@ def extract_days(html):
         if quote:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == quote:
                 quote = None
@@ -188,6 +188,15 @@ def main():
         with OUT.open("r", encoding="utf-8") as stream:
             old_data = json.load(stream)
     old_events = old_data.get("events", [])
+    # Keep historical records for the selected group; replace only the forward horizon.
+    historical = [
+        event for event in old_events
+        if event.get("date", "") < today.isoformat()
+        and GROUP_NAME in clean(event.get("groups", ""))
+    ]
+    combined = {event_key(event): event for event in historical}
+    combined.update({event_key(event): event for event in events})
+    events = sorted(combined.values(), key=lambda item: (item["date"], item["start"], item["subject"]))
     change = compare_schedules(old_events, events)
 
     history = old_data.get("meta", {}).get("history", [])
