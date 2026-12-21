@@ -1,4 +1,4 @@
-const SOURCE = 'https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/';
+const SOURCE = 'https://my.ranepa.ru/schedule/?org=042394bb-bc36-11e5-80e3-005056a00b6e&date=' + new Date().toISOString().slice(0, 10) + '&type=schedule&by=agroup&f=13aa4af4-fb7c-11ed-a2e5-149ecf4cb24c';
 const SESSION_SOURCE = 'https://spb.ranepa.ru/raspisanie/eb-5-23-01-02/';
 const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const MONTHS_N = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
@@ -21,9 +21,7 @@ function sameDay(a, b) { return dateKey(a) === dateKey(b); }
 function currentData() { return mode === 'session' ? sessionData : data; }
 
 function shownEvents() {
-    const g = $('#group').value;
     return (currentData().events || [])
-        .filter(e => g === 'all' || (e.groups || '').includes(g))
         .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 }
 
@@ -199,19 +197,18 @@ function move(n) {
 }
 
 function exportICS(period) {
-    const rangeStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
-    const rangeEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+    const rangeStart = new Date(cursor);
+    rangeStart.setHours(0, 0, 0, 0);
+    rangeStart.setDate(rangeStart.getDate() - (rangeStart.getDay() + 6) % 7);
+    const rangeEnd = new Date(rangeStart);
     let filePrefix;
 
     if (period === 'week') {
-        rangeStart.setTime(cursor.getTime());
-        rangeStart.setHours(0, 0, 0, 0);
-        rangeStart.setDate(rangeStart.getDate() - (rangeStart.getDay() + 6) % 7);
-        rangeEnd.setTime(rangeStart.getTime());
         rangeEnd.setDate(rangeEnd.getDate() + 5);
         filePrefix = 'ranepa-week-' + dateKey(rangeStart);
     } else {
-        filePrefix = 'ranepa-month-' + rangeStart.getFullYear() + '-' + String(rangeStart.getMonth() + 1).padStart(2, '0');
+        rangeEnd.setDate(rangeEnd.getDate() + 13);
+        filePrefix = 'ranepa-period-' + dateKey(rangeStart);
     }
 
     const startKey = dateKey(rangeStart);
@@ -278,8 +275,7 @@ document.querySelectorAll('.view').forEach(b => b.addEventListener('click', () =
 
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
-$('#group').onchange = render;
-$('#icsMonth').onclick = () => exportICS('month');
+$('#icsPeriod').onclick = () => exportICS('period');
 $('#icsWeek').onclick = () => exportICS('week');
 
 $('#classesMode').onclick = () => setMode('classes');

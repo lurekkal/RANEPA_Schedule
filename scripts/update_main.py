@@ -1,168 +1,233 @@
 import json
+import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+from urllib.parse import urlencode
 
 import requests
-from bs4 import BeautifulSoup
 
-URL = "https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/"
-FILE = Path("data/schedule.json")
-FILE.parent.mkdir(exist_ok=True)
-
-
-def get_academic_year(month: int) -> int:
-    """
-    Определяет год по правилу учебного года:
-    - Сентябрь (9) – Декабрь (12) → текущий год
-    - Январь (1) – Август (8) → следующий год
-    """
-    current_year = datetime.now().year
-    if month >= 9:
-        return current_year
-    else:
-        return current_year + 1
+BASE_URL = "https://my.ranepa.ru/schedule/"
+ORG_ID = "042394bb-bc36-11e5-80e3-005056a00b6e"
+GROUP_QUERY_ID = "13aa4af4-fb7c-11ed-a2e5-149ecf4cb24c"
+GROUP_ID = "d7c4b946-450e-11f1-9fab-00620bc81861"
+GROUP_NAME = "ЭБ-5-23-01"
+HORIZON_DAYS = 60
+WINDOW_DAYS = 14
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "schedule.json"
+TZ = ZoneInfo("Europe/Moscow")
 
 
-def parse_schedule(html: str) -> list:
-    """Парсит HTML-страницу и возвращает список событий."""
-    soup = BeautifulSoup(html, "html.parser")
+def now():
+    return datetime.now(TZ).isoformat(timespec="seconds")
+
+
+def clean(value):
+    return re.sub(r"\\s+", " ", str(value or "")).strip()
+
+
+def extract_days(html):
+    """Extract the JSON-compatible days array embedded in the schedule component."""
+    marker = re.search(r'"days"\\s*:', html)
+    if not marker:
+        raise RuntimeError("В HTML не найден встроенный массив schedule.days")
+
+    start = html.find("[", marker.end())
+    if start < 0:
+        raise RuntimeError("Не найдено начало массива schedule.days")
+
+    depth = 0
+    quote = None
+    escaped = False
+    for index in range(start, len(html)):
+        char = html[index]
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            continue
+        if char in ('"', "'"):
+            quote = char
+        elif char == "[":
+            depth += 1
+        elif char == "]":
+            depth -= 1
+            if depth == 0:
+                raw = html[start:index + 1]
+                try:
+                    value = json.loads(raw)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(f"Массив schedule.days не является корректным JSON: {exc}") from exc
+                if not isinstance(value, list):
+                    raise RuntimeError("schedule.days имеет неожиданный формат")
+                return value
+    raise RuntimeError("Массив schedule.days в HTML не закрыт")
+
+
+def fetch_window(session, start_date):
+    params = {
+        "org": ORG_ID,
+        "date": start_date.isoformat(),
+        "type": "schedule",
+        "by": "agroup",
+        "f": GROUP_QUERY_ID,
+    }
+    url = BASE_URL + "?" + urlencode(params)
+    response = session.get(url, timeout=45)
+    response.raise_for_status()
+    html = response.text
+    if "captcha" in html.lower() or "проверка, что вы не робот" in html.lower():
+        raise RuntimeError(f"Источник вернул CAPTCHA для периода от {start_date}")
+    days = extract_days(html)
+
+    parsed_dates = set()
     events = []
-
-    for row in soup.select("table tr")[1:]:  # Пропускаем заголовок
-        cells = row.find_all("td")
-        if len(cells) < 6:
+    for day in days:
+        if not isinstance(day, dict):
             continue
-
-        date_d = cells[1].get_text(strip=True)
-        date_m = cells[2].get_text(strip=True)
-        time_t = cells[3].get_text(strip=True)
-
-        if not date_d or not date_m:
-            continue
-
-        # Умное определение года
+        day_value = clean(day.get("datetime"))
         try:
-            month_num = int(date_m)
-            year = get_academic_year(month_num)
-            date_iso = f"{year}-{date_m.zfill(2)}-{date_d.zfill(2)}"
+            day_date = date.fromisoformat(day_value)
         except ValueError:
             continue
+        parsed_dates.add(day_date)
 
-        # Форматируем время
-        if "–" in time_t:
-            start, end = time_t.split("–", 1)
-        elif "-" in time_t:
-            start, end = time_t.split("-", 1)
-        else:
-            start, end = time_t, ""
+        for disc in day.get("discs") or []:
+            if not isinstance(disc, dict):
+                continue
+            groups = disc.get("groups") or {}
+            if not isinstance(groups, dict) or GROUP_ID not in groups:
+                continue
 
-        events.append({
-            "date": date_iso,
-            "start": start.strip(),
-            "end": end.strip(),
-            "subject": cells[6].get_text(strip=True) if len(cells) > 6 else "",
-            "type": cells[5].get_text(strip=True) if len(cells) > 5 else "",
-            "teacher": f"{cells[7].get_text(strip=True)} {cells[8].get_text(strip=True)}".strip() if len(cells) > 8 else "",
-            "room": cells[9].get_text(strip=True) if len(cells) > 9 else "",
-            "groups": cells[4].get_text(strip=True) if len(cells) > 4 else "",
-        })
+            start_raw = clean(disc.get("startDate"))
+            end_raw = clean(disc.get("endDate"))
+            try:
+                start_dt = datetime.fromisoformat(start_raw)
+                end_dt = datetime.fromisoformat(end_raw)
+            except ValueError:
+                raise RuntimeError(f"Некорректное время занятия {disc.get('Disc', '')} за {day_value}")
 
-    return events
+            events.append({
+                "date": day_date.isoformat(),
+                "start": start_dt.strftime("%H:%M"),
+                "end": end_dt.strftime("%H:%M"),
+                "subject": clean(disc.get("Disc")),
+                "type": clean(disc.get("Type")),
+                "teacher": clean(disc.get("Lecturer")),
+                "room": clean(disc.get("Room")),
+                "groups": GROUP_NAME,
+            })
+
+    expected_end = start_date + timedelta(days=WINDOW_DAYS - 1)
+    in_window = {d for d in parsed_dates if start_date <= d <= expected_end}
+    if start_date not in in_window or len(in_window) < 10:
+        raise RuntimeError(
+            f"Неполный ответ источника для {start_date}: получено {len(in_window)} дат из окна "
+            f"{start_date} — {expected_end}"
+        )
+    if any(d < start_date or d > expected_end for d in parsed_dates):
+        raise RuntimeError(f"Источник вернул даты вне запрошенного окна {start_date} — {expected_end}")
+    return events, len(in_window), url
 
 
-def compare_schedules(old_events: list, new_events: list) -> dict | None:
-    """Сравнивает старое и новое расписание, возвращает описание изменений."""
-    if not old_events:
-        return {
-            "kind": "первичная загрузка",
-            "summary": f"Загружена первая версия ({len(new_events)} записей).",
-            "date": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        }
+def event_key(event):
+    return tuple(event.get(key, "") for key in (
+        "date", "start", "end", "subject", "type", "teacher", "room"
+    ))
 
-    old_keys = {(e["date"], e["start"], e["subject"]) for e in old_events}
-    new_keys = {(e["date"], e["start"], e["subject"]) for e in new_events}
 
-    added = len(new_keys - old_keys)
-    removed = len(old_keys - new_keys)
-
-    changed = 0
-    old_map = {(e["date"], e["start"], e["subject"]): e for e in old_events}
-    new_map = {(e["date"], e["start"], e["subject"]): e for e in new_events}
-    for key in new_keys & old_keys:
-        if old_map[key].get("room") != new_map[key].get("room") or \
-           old_map[key].get("teacher") != new_map[key].get("teacher"):
-            changed += 1
-
-    if not (added or removed or changed):
+def compare_schedules(old_events, new_events):
+    old_map = {event_key(event): event for event in old_events}
+    new_map = {event_key(event): event for event in new_events}
+    added = len(new_map.keys() - old_map.keys())
+    removed = len(old_map.keys() - new_map.keys())
+    if not added and not removed:
         return None
-
-    parts = []
-    if added or removed:
-        parts.append(f"было {len(old_keys)} записей, стало {len(new_keys)}")
-    if changed:
-        parts.append(f"изменено {changed} пар")
-
     return {
         "kind": "изменение",
-        "summary": f"Расписание изменилось: {'. '.join(parts)}.",
+        "summary": f"Расписание изменилось: добавлено {added}, удалено {removed} занятий.",
         "date": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     }
 
 
 def main():
-    print(f"📥 Загрузка основного расписания: {URL}")
-    try:
-        r = requests.get(URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-        r.raise_for_status()
-        events = parse_schedule(r.text)
-    except Exception as e:
-        print(f"❌ Критическая ошибка сети: {e}")
-        sys.exit(1)
+    today = datetime.now(TZ).date()
+    horizon_end = today + timedelta(days=HORIZON_DAYS - 1)
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (compatible; RANEPA-Schedule/2.0)",
+        "Accept": "text/html,application/xhtml+xml",
+    })
 
-    # 🔒 ЗАЩИТА: если парсер нашел меньше 5 пар — что-то сломалось, не перезаписываем!
-    if len(events) < 5:
-        print(f"🛑 ОШИБКА: Найдено всего {len(events)} событий. Вероятно, структура сайта изменилась. Отмена сохранения.")
-        sys.exit(1)
+    all_events = {}
+    window_starts = []
+    cursor = today
+    while cursor <= horizon_end:
+        window_starts.append(cursor)
+        cursor += timedelta(days=WINDOW_DAYS)
 
-    # Загружаем старый файл (если есть)
+    print(f"Загрузка расписания {GROUP_NAME}: {today} — {horizon_end}")
+    for window_start in window_starts:
+        events, days_count, url = fetch_window(session, window_start)
+        print(f"Окно {window_start}: проверено {days_count} дат, найдено занятий: {len(events)}")
+        for event in events:
+            if today.isoformat() <= event["date"] <= horizon_end.isoformat():
+                all_events[event_key(event)] = event
+
+    events = sorted(all_events.values(), key=lambda item: (item["date"], item["start"], item["subject"]))
+    if not events:
+        raise RuntimeError("За горизонт загрузки не найдено ни одного занятия; старый файл сохранён")
+
     old_data = {}
-    if FILE.exists():
-        with open(FILE, "r", encoding="utf-8") as f:
-            old_data = json.load(f)
-
+    if OUT.exists():
+        with OUT.open("r", encoding="utf-8") as stream:
+            old_data = json.load(stream)
     old_events = old_data.get("events", [])
     change = compare_schedules(old_events, events)
 
-    # Формируем meta
+    history = old_data.get("meta", {}).get("history", [])
+    last_changed = old_data.get("meta", {}).get("last_changed")
+    change_summary = old_data.get("meta", {}).get("change_summary")
+    if change:
+        history = [change] + history
+        history = history[:10]
+        last_changed = change["date"]
+        change_summary = change["summary"]
+        print(change["summary"])
+    else:
+        print("Изменений не обнаружено.")
+
     meta = {
-        "source_url": URL,
-        "last_checked": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "source_url": BASE_URL,
+        "group": GROUP_NAME,
+        "last_checked": now(),
         "error": False,
         "events_count": len(events),
-        "history": old_data.get("meta", {}).get("history", []),
-        "last_changed": old_data.get("meta", {}).get("last_changed"),
-        "change_summary": old_data.get("meta", {}).get("change_summary"),
+        "horizon_start": today.isoformat(),
+        "horizon_end": horizon_end.isoformat(),
+        "windows_count": len(window_starts),
+        "history": history,
+        "last_changed": last_changed,
+        "change_summary": change_summary,
+        "check_summary": f"Проверено: {len(events)} занятий на 60 дней вперёд",
     }
 
-    # Если есть изменения — добавляем в историю
-    if change:
-        print(f"🔄 {change['summary']}")
-        history = meta["history"]
-        history.insert(0, change)
-        meta["history"] = history[:10]  # Храним последние 10
-        meta["last_changed"] = change["date"]
-        meta["change_summary"] = change["summary"]
-    else:
-        print("✅ Изменений не обнаружено.")
-
-    new_data = {"events": events, "meta": meta}
-
-    with open(FILE, "w", encoding="utf-8") as f:
-        json.dump(new_data, f, ensure_ascii=False, indent=2)
-
-    print(f"✅ Сохранено: {len(events)} событий в {FILE}")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    temp = OUT.with_suffix(".json.tmp")
+    with temp.open("w", encoding="utf-8") as stream:
+        json.dump({"events": events, "meta": meta}, stream, ensure_ascii=False, indent=2)
+    temp.replace(OUT)
+    print(f"Сохранено {len(events)} занятий в {OUT}")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"ОШИБКА обновления: {exc}", file=sys.stderr)
+        sys.exit(1)

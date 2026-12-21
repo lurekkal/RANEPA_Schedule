@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v15-split-export';
+const CACHE_NAME = 'ranepa-schedule-v16-two-week-single-group';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',

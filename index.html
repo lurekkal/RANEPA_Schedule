@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Учебный календарь: Экономическая безопасность · РАНХиГС СПб.">
+  <meta name="description" content="Учебный календарь: Экономическая безопасность · ЭБ-5-23-01 · РАНХиГС СПб.">
   <meta name="theme-color" content="#071B17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,16 +36,7 @@
               <strong id="periodTitle">Загрузка…</strong>
               <button id="next" class="outline nav-arrow" type="button" aria-label="Следующий период">→</button>
             </div>
-            <div class="actions">
-              <label class="select-wrap">
-                <span class="sr-only">Группа</span>
-                <select id="group" aria-label="Фильтр по группе">
-                  <option value="all">Обе группы</option>
-                  <option value="ЭБ-5-23-01">ЭБ-5-23-01</option>
-                  <option value="ЭБ-5-23-02">ЭБ-5-23-02</option>
-                </select>
-              </label>
-            </div>
+            
           </div>
           <div id="calendar" class="calendar"></div>
           <div class="calendar-legend">
@@ -57,9 +48,9 @@
           </div>
         </div>
         <div class="ics-launch" aria-label="Экспорт расписания">
-          <button id="icsMonth" class="ics-export-button" type="button">
+          <button id="icsPeriod" class="ics-export-button" type="button">
             <span class="ics-export-icon" aria-hidden="true">▦</span>
-            <span class="ics-export-copy"><strong>Экспорт на месяц</strong><small>Открытый месяц · ICS</small></span>
+            <span class="ics-export-copy"><strong>Экспорт периода (2 недели)</strong><small>14 дней от начала выбранной недели · ICS</small></span>
           </button>
           <button id="icsWeek" class="ics-export-button" type="button">
             <span class="ics-export-icon" aria-hidden="true">▤</span>
