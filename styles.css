@@ -327,3 +327,22 @@ body.force-desktop .daycol { min-height:320px; }
 .minievent.format-online .mini-format-icon { color:#91C8D5; }
 .minievent.format-unknown .mini-format-icon { color:#E4CE91; }
 .monthcell.weekend-day .minievent .mini-format-icon { color:#F1DDE3; }
+
+/* Explicit high-specificity markers for list and weekly event cards */
+.event.format-inperson.weekend-event,
+.event.format-online.weekend-event,
+.event.format-unknown.weekend-event {
+  background:linear-gradient(145deg,#482432,#301B25) !important;
+  border:1px solid #895064 !important;
+  border-left:4px solid #B46C83 !important;
+}
+.event.format-inperson.weekend-event *,
+.event.format-online.weekend-event *,
+.event.format-unknown.weekend-event * { color:#F1DDE3 !important; }
+.event .format-label { display:flex !important; visibility:visible !important; opacity:1 !important; }
+.event.format-inperson:not(.weekend-event) { background:linear-gradient(145deg,#174536,#0B2A22) !important; border-left:4px solid #83B39A !important; }
+.event.format-online:not(.weekend-event) { background:linear-gradient(145deg,#183B48,#0B2630) !important; border-left:4px solid #68B4C4 !important; }
+.event.format-unknown:not(.weekend-event) { background:linear-gradient(145deg,#49391E,#252014) !important; border:1px dashed #C5A45A !important; border-left:4px dashed #C5A45A !important; }
+.event.format-online:not(.weekend-event) .format-label { color:#91C8D5 !important; }
+.event.format-unknown:not(.weekend-event) .format-label { color:#E4CE91 !important; }
+.event.format-inperson:not(.weekend-event) .format-label { color:#B5D2BC !important; }

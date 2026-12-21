@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v7-visible-month-labels';
+const CACHE_NAME = 'ranepa-schedule-v8-force-event-format';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
