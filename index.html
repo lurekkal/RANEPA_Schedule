@@ -36,21 +36,14 @@
             <p class="eyebrow">ВАШ УЧЕБНЫЙ ПЛАН</p>
             <h2>Календарь</h2>
           </div>
-          <div class="modebar" role="tablist" aria-label="Режим расписания">
-            <button id="classesMode" class="mode-tab active" type="button" role="tab" aria-pressed="true"><span class="tab-dot"></span>Занятия</button>
-            <button id="sessionMode" class="mode-tab" type="button" role="tab" aria-pressed="false"><span class="tab-dot"></span>Сессия</button>
-          </div>
+
         </div>
 
         <div id="sessionNotice" class="session-notice" hidden></div>
 
         <div class="calendar-panel">
           <div class="toolbar">
-            <div class="switcher" role="tablist" aria-label="Представление календаря">
-              <button class="view active" data-view="week" type="button" role="tab" aria-pressed="true">Неделя</button>
-              <button class="view" data-view="month" type="button" role="tab" aria-pressed="false">Месяц</button>
-              <button class="view" data-view="list" type="button" role="tab" aria-pressed="false">Список</button>
-            </div>
+
             <div class="nav" aria-label="Навигация по календарю">
               <button id="prev" class="outline nav-arrow" type="button" aria-label="Предыдущий период">←</button>
               <strong id="periodTitle">Загрузка…</strong>
@@ -102,6 +95,24 @@
       </dialog>
     </main>
 
+
+    <nav class="bottom-dock" aria-label="Основная навигация">
+      <button id="classesMode" class="dock-item mode-tab active" type="button" role="tab" aria-pressed="true">
+        <span class="dock-icon" aria-hidden="true">▦</span><span class="dock-label">Занятия</span>
+      </button>
+      <button id="sessionMode" class="dock-item mode-tab" type="button" role="tab" aria-pressed="false">
+        <span class="dock-icon" aria-hidden="true">◇</span><span class="dock-label">Сессия</span>
+      </button>
+      <button class="dock-item view" data-view="month" type="button" role="tab" aria-pressed="false">
+        <span class="dock-icon" aria-hidden="true">▦</span><span class="dock-label">Месяц</span>
+      </button>
+      <button class="dock-item view active" data-view="week" type="button" role="tab" aria-pressed="true">
+        <span class="dock-icon" aria-hidden="true">▤</span><span class="dock-label">Неделя</span>
+      </button>
+      <button class="dock-item view" data-view="list" type="button" role="tab" aria-pressed="false">
+        <span class="dock-icon" aria-hidden="true">☷</span><span class="dock-label">Список</span>
+      </button>
+    </nav>
     <footer>
       <div class="footer-brand"><span class="footer-mark">Р</span><span>Расписание · Экономическая безопасность</span></div>
       <div class="footer-meta"><span>Президентская академия · Санкт-Петербург</span><span>Данные обновляются автоматически</span></div>

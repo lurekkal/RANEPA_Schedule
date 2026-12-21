@@ -455,3 +455,39 @@ body.force-desktop .daycol { min-height:320px; }
   .history-dialog .historylist { max-height:calc(82vh - 105px); }
   .history-dialog .historyitem { padding:13px 16px; }
 }
+
+
+/* Единая фиксированная нижняя навигация */
+body { padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
+.bottom-dock {
+  position:fixed; z-index:50; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translateX(-50%); width:min(680px,calc(100% - 32px));
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px;
+  padding:7px; border:1px solid rgba(197,164,90,.32); border-radius:18px;
+  background:rgba(7,27,22,.94); backdrop-filter:blur(20px);
+  box-shadow:0 14px 42px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.035);
+}
+.bottom-dock .dock-item {
+  min-width:0; min-height:58px; padding:7px 3px 6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  border:1px solid transparent; border-radius:12px; background:transparent;
+  color:#91A99B; box-shadow:none; font-size:10px; font-weight:700;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.bottom-dock .dock-icon { font-size:19px; line-height:1; color:#B5D2BC; }
+.bottom-dock .dock-label { overflow:hidden; max-width:100%; text-overflow:ellipsis; white-space:nowrap; }
+.bottom-dock .dock-item.active {
+  color:#FFF5D9; border-color:rgba(224,199,131,.27);
+  background:linear-gradient(180deg,rgba(118,95,50,.48),rgba(67,58,34,.28));
+}
+.bottom-dock .dock-item.active .dock-icon { color:#E4CE91; }
+.bottom-dock .dock-item:focus-visible { outline:2px solid #E4CE91; outline-offset:2px; }
+@media(max-width:680px) {
+  body { padding-bottom:calc(88px + env(safe-area-inset-bottom)); }
+  .bottom-dock { width:calc(100% - 20px); bottom:calc(8px + env(safe-area-inset-bottom)); gap:2px; padding:6px; border-radius:16px; }
+  .bottom-dock .dock-item { min-height:54px; gap:3px; font-size:9px; }
+  .bottom-dock .dock-icon { font-size:18px; }
+}
+@media(min-width:681px) {
+  .bottom-dock { width:min(600px,calc(100% - 48px)); }
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v10-history-dialog';
+const CACHE_NAME = 'ranepa-schedule-v11-bottom-dock';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
