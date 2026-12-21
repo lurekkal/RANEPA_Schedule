@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v3-customs-green-gold';
+const CACHE_NAME = 'ranepa-schedule-v4-customs-redesign';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
