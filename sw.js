@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v5-heraldic-emblem';
+const CACHE_NAME = 'ranepa-schedule-v6-date-format-markers';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',

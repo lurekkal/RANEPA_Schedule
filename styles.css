@@ -283,3 +283,36 @@ body.force-desktop .daycol { min-height:320px; }
   .event { transition:transform .16s,border-color .16s; }
   .event:hover { transform:translateY(-1px); border-color:rgba(197,164,90,.48); }
 }
+
+/* Формат занятий и календарная маркировка дат */
+.event.format-inperson { border-color:rgba(131,179,154,.28); border-left-color:#83B39A; background:linear-gradient(145deg,rgba(23,69,54,.88),rgba(8,35,27,.96)); }
+.event.format-online { border-color:rgba(103,177,194,.35); border-left-color:#68B4C4; background:linear-gradient(145deg,rgba(24,59,72,.92),rgba(8,30,39,.97)); }
+.event.format-online .format-label { color:#91C8D5; }
+.event.format-unknown { border:1px dashed rgba(196,158,83,.68); border-left:3px dashed #C5A45A; background:linear-gradient(145deg,rgba(73,57,30,.58),rgba(37,32,20,.94)); }
+.event.format-unknown .format-label { color:#E4CE91; }
+.format-label { display:flex; align-items:center; gap:6px; margin:5px 0 7px; color:#B5D2BC; font-size:9px; font-weight:700; line-height:1.4; }
+.format-label span { font-size:13px; }
+.event.weekend-event { border-color:#895064; border-left-color:#B46C83; background:linear-gradient(145deg,#482432,#301B25); }
+.event.weekend-event .time, .event.weekend-event .subject, .event.weekend-event .detail { color:#F1DDE3; }
+.event.weekend-event .format-label { color:#F0C9D5; }
+.daycol.weekend-day .dayhead, .monthlabel:nth-child(7n), .monthlabel:nth-child(7n + 1) { background:rgba(72,36,50,.48); color:#D9A9B8; }
+.daycol.weekend-day .dayhead b { color:#F1DDE3; }
+.daycol.past-day { opacity:.58; }
+.daycol.past-day .dayhead { filter:saturate(.55); }
+.monthcell.weekend-day { background:rgba(72,36,50,.16); }
+.monthcell.past-day { opacity:.5; }
+.monthnum.weekend-num { color:#D9A9B8; }
+.monthcell.weekend-day .minievent.weekend-mini { border-left-color:#B46C83; background:rgba(72,36,50,.72); color:#F1DDE3; }
+.minievent.format-online { border-left-color:#68B4C4; background:rgba(24,59,72,.58); }
+.minievent.format-unknown { border-left:2px dashed #C5A45A; background:rgba(73,57,30,.45); }
+.weekend-date { color:#D9A9B8 !important; }
+.listday.weekend-day { background:rgba(72,36,50,.12); }
+.calendar-legend .legend-icon { font-size:12px; color:#C5A45A; }
+.legend-dot.inperson { background:#83B39A; }
+.legend-dot.online { background:#68B4C4; }
+.legend-dot.unknown { background:#C5A45A; }
+.legend-dot.weekend { background:#B46C83; }
+@media (max-width:680px) {
+  .format-label { font-size:9px; }
+  .calendar-legend { gap:8px 11px; }
+}

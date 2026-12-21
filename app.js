@@ -68,15 +68,29 @@ function esc(s) {
     }[c]));
 }
 
+function eventFormat(e) {
+    const room = String(e.room || '').trim();
+    if (/сдо|дистанц|онлайн|online|zoom|teams/i.test(room)) {
+        return { key: 'online', icon: '▣', label: 'СДО' };
+    }
+    if (!room) {
+        return { key: 'unknown', icon: '◌', label: 'Аудитория не указана' };
+    }
+    return { key: 'inperson', icon: '⌖', label: 'Очное занятие · ауд. ' + room };
+}
+
 function eventHtml(e) {
-    let cls = (e.type === 'Пр' || e.type === 'За' || e.type === 'Экз') ? 'practice' : (e.type === 'ДСР' ? 'other' : '');
+    const base = (e.type === 'Пр' || e.type === 'За' || e.type === 'Экз') ? 'practice' : (e.type === 'ДСР' ? 'other' : '');
+    const format = eventFormat(e);
+    const weekend = [0, 6].includes(parseDate(e.date).getDay());
+    const cls = [base, 'format-' + format.key, weekend ? 'weekend-event' : ''].filter(Boolean).join(' ');
     return `
         <article class="event ${cls}">
             <div class="time">${esc(e.start || 'Время не указано')}${e.end ? '–' + esc(e.end) : ''}</div>
             <div class="subject">${esc(e.subject)}</div>
+            <div class="format-label"><span aria-hidden="true">${format.icon}</span> ${esc(format.label)}</div>
             <div class="detail">
                 ${esc(e.type || (mode === 'session' ? 'Аттестация' : 'Занятие'))} · ${esc(e.teacher || 'Преподаватель не указан')}<br>
-                Ауд. ${esc(e.room || 'не указана')}<br>
                 ${esc(e.groups || '')}
             </div>
         </article>`;
@@ -128,8 +142,10 @@ function renderWeek(cal, events) {
         let d = new Date(start);
         d.setDate(d.getDate() + i);
         let list = events.filter(e => e.date === dateKey(d));
-        return `<div class="daycol">
-            <div class="dayhead ${sameDay(d, new Date()) ? 'todayhead' : ''}">${WD[d.getDay()]}<b>${d.getDate()}</b></div>
+        const isWeekend = [0, 6].includes(d.getDay());
+        const isPast = dateKey(d) < dateKey(new Date());
+        return `<div class="daycol ${isWeekend ? 'weekend-day' : ''} ${isPast ? 'past-day' : ''}">
+            <div class="dayhead ${sameDay(d, new Date()) ? 'todayhead' : ''} ${isWeekend ? 'weekend-head' : ''}">${WD[d.getDay()]}<b>${d.getDate()}</b></div>
             <div class="events">${list.length ? list.map(eventHtml).join('') : '<div class="muted" style="text-align:center;font-size:10px;padding:15px 0">—</div>'}</div>
         </div>`;
     }).join('')}</div>`;
@@ -147,9 +163,11 @@ function renderMonth(cal, events) {
         let d = new Date(start);
         d.setDate(start.getDate() + i);
         let list = events.filter(e => e.date === dateKey(d));
-        html += `<div class="monthcell ${d.getMonth() !== cursor.getMonth() ? 'dim' : ''}">
-            <div class="monthnum ${sameDay(d, new Date()) ? 'todaynum' : ''}">${d.getDate()}</div>
-            ${list.slice(0, 3).map(e => `<div class="minievent">${esc(e.start)} ${esc(e.subject)}</div>`).join('')}
+        const isWeekend = [0, 6].includes(d.getDay());
+        const isPast = dateKey(d) < dateKey(new Date());
+        html += `<div class="monthcell ${d.getMonth() !== cursor.getMonth() ? 'dim' : ''} ${isWeekend ? 'weekend-day' : ''} ${isPast ? 'past-day' : ''}">
+            <div class="monthnum ${sameDay(d, new Date()) ? 'todaynum' : ''} ${isWeekend ? 'weekend-num' : ''}">${d.getDate()}</div>
+            ${list.slice(0, 3).map(e => `<div class="minievent format-${eventFormat(e).key} ${isWeekend ? 'weekend-mini' : ''}">${esc(e.start)} ${esc(e.subject)}</div>`).join('')}
             ${list.length > 3 ? `<div class="minievent">+ ещё ${list.length - 3}</div>` : ''}
         </div>`;
     }
@@ -167,7 +185,11 @@ function renderList(cal, events) {
     const visible = keys.filter(k => parseDate(k) >= rangeStart && parseDate(k) <= rangeEnd);
     $('#periodTitle').textContent = `Список · ${fmtDate(rangeStart)} — ${fmtDate(rangeEnd)}`;
     cal.innerHTML = visible.length
-        ? visible.map(k => `<div class="listday"><h3>${WD[parseDate(k).getDay()]}, ${fmtDate(parseDate(k))}</h3>${grouped[k].map(eventHtml).join('')}</div>`).join('')
+        ? visible.map(k => {
+            const d = parseDate(k);
+            const weekend = [0, 6].includes(d.getDay());
+            return `<div class="listday ${weekend ? 'weekend-day' : ''}"><h3 class="${weekend ? 'weekend-date' : ''}">${WD[d.getDay()]}, ${fmtDate(d)}${weekend ? ' · ВЫХОДНОЙ' : ''}</h3>${grouped[k].map(eventHtml).join('')}</div>`;
+        }).join('')
         : '<div class="empty">На выбранной неделе событий не найдено.</div>';
 }
 
