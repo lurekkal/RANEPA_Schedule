@@ -217,7 +217,7 @@ function exportICS(period) {
         e.date >= startKey &&
         e.date <= endKey &&
         parseDate(e.date).getDay() !== 0 &&
-        e.start && /^\\d{1,2}:\\d{2}$/.test(e.start)
+        e.start && /^\d{1,2}:\\d{2}$/.test(e.start)
     );
     if (!events.length) {
         alert('В выбранном периоде нет событий с корректным временем для экспорта.');
@@ -225,18 +225,18 @@ function exportICS(period) {
     }
 
     const filePrefix = 'ranepa-' + period + '-' + startKey;
-    const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '');
+    const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RANEPA Schedule//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
 
     events.forEach(e => {
         const dt = e.date.replaceAll('-', '');
         const [sh, sm] = e.start.split(':');
-        const [eh, em] = (e.end && /^\\d{1,2}:\\d{2}$/.test(e.end) ? e.end : e.start).split(':');
+        const [eh, em] = (e.end && /^\d{1,2}:\\d{2}$/.test(e.end) ? e.end : e.start).split(':');
         const room = String(e.room || '').trim();
         const isOnline = /сдо|дистанц|онлайн|online|zoom|teams/i.test(room);
         const summary = room && !isOnline ? e.subject + ' — ауд. ' + room : e.subject;
         const location = isOnline ? 'СДО' : room ? 'Аудитория ' + room : 'Аудитория не указана';
-        const desc = 'Преподаватель: ' + (e.teacher || 'не указан') + '\\nАудитория: ' + (room || 'не указана') + '\\nГруппа: ' + (e.groups || '');
+        const desc = 'Преподаватель: ' + (e.teacher || 'не указан') + '\nАудитория: ' + (room || 'не указана') + '\nГруппа: ' + (e.groups || '');
         lines.push(
             'BEGIN:VEVENT',
             'UID:' + dt + '-' + sh + sm + '-' + encodeURIComponent(e.subject) + '@ranepa-schedule',
@@ -251,7 +251,7 @@ function exportICS(period) {
     });
     lines.push('END:VCALENDAR');
 
-    const blob = new Blob([lines.join('\\r\\n')], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = filePrefix + '.ics';
