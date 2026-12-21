@@ -249,7 +249,6 @@ document.querySelectorAll('.view').forEach(b => b.addEventListener('click', () =
 
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
-$('#today').onclick = () => { cursor = new Date(); cursor.setHours(0, 0, 0, 0); render(); };
 $('#group').onchange = render;
 $('#ics').onclick = exportICS;
 
@@ -275,7 +274,8 @@ $('#deviceToggle').onclick = () => {
     document.body.classList.remove('force-phone', 'force-desktop');
     if (deviceMode === 'phone') document.body.classList.add('force-phone');
     if (deviceMode === 'desktop') document.body.classList.add('force-desktop');
-    $('#deviceToggle').textContent = deviceMode === 'phone' ? 'Вид: Телефон' : deviceMode === 'desktop' ? 'Вид: ПК' : 'Вид: Авто';
+    $('#deviceToggleLabel').textContent = deviceMode === 'phone' ? 'Вид: Телефон' : deviceMode === 'desktop' ? 'Вид: ПК' : 'Вид: Авто';
+    $('#deviceToggle').setAttribute('aria-label', 'Режим отображения: ' + (deviceMode === 'phone' ? 'Телефон' : deviceMode === 'desktop' ? 'ПК' : 'Авто') + '. Нажмите, чтобы изменить.');
     $('#deviceToggle').setAttribute('aria-pressed', String(deviceMode !== 'auto'));
     render();
 };

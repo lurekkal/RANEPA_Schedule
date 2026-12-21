@@ -491,3 +491,68 @@ body { padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
 @media(min-width:681px) {
   .bottom-dock { width:min(600px,calc(100% - 48px)); }
 }
+
+
+/* Финальная компоновка: центрированный бренд и панель управления */
+.top {
+  min-height:0; justify-content:center; padding:18px 20px;
+}
+.brand-centered {
+  flex-direction:column; justify-content:center; gap:9px; text-align:center;
+}
+.brand-centered .brand-emblem {
+  width:76px; height:76px; border-radius:17px;
+}
+.brand-centered .brand-copy strong { font-size:12px; letter-spacing:2.1px; }
+.brand-centered .brand-copy small { margin-top:5px; font-size:11px; letter-spacing:.2px; }
+.schedule-section { margin:0; }
+.toolbar {
+  display:flex; flex-direction:column; align-items:stretch; gap:12px;
+}
+.toolbar .nav {
+  width:100%; justify-content:space-between; gap:10px;
+}
+.toolbar .nav strong { min-width:0; flex:1; text-align:center; }
+.toolbar .nav-arrow { width:42px; height:42px; flex:0 0 42px; }
+.toolbar .actions { width:100%; justify-content:space-between; }
+.ics-launch { display:flex; width:100%; margin:16px 0 0; }
+.ics-export-button {
+  display:flex; align-items:center; gap:13px; width:100%; min-height:68px;
+  padding:13px 17px; text-align:left; border:1px solid rgba(224,199,131,.72);
+  border-radius:15px; color:#17251C;
+  background:linear-gradient(110deg,#B4934E,#D1B66F 52%,#B4934E);
+  box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.25);
+}
+.ics-export-button:hover { filter:brightness(1.07); }
+.ics-export-icon {
+  display:grid; place-items:center; width:39px; height:39px; flex:0 0 39px;
+  border:1px solid rgba(23,37,28,.2); border-radius:11px;
+  background:rgba(23,37,28,.09); font-size:23px; font-weight:800;
+}
+.ics-export-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; }
+.ics-export-copy strong { font-size:12px; font-weight:800; }
+.ics-export-copy small { color:#354335; font-size:10px; line-height:1.4; }
+.ics-export-arrow { font-size:17px; opacity:.72; }
+.history-launch { margin:13px 0 8px; }
+.history-open-button { width:100%; min-height:68px; }
+.bottom-dock { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.bottom-dock .device-dock-item { color:#B5D2BC; }
+.bottom-dock .device-dock-item .dock-icon { color:#E4CE91; }
+.bottom-dock .device-dock-item[aria-pressed="true"] {
+  border-color:rgba(224,199,131,.35); background:rgba(118,95,50,.22);
+}
+@media(max-width:680px) {
+  .top { padding:14px 12px 15px; }
+  .brand-centered .brand-emblem { width:68px; height:68px; }
+  .brand-centered .brand-copy strong { font-size:11px; }
+  .brand-centered .brand-copy small { max-width:290px; font-size:10px; }
+  .toolbar { padding:11px 10px; }
+  .toolbar .nav { gap:7px; }
+  .toolbar .nav-arrow { width:38px; height:40px; flex-basis:38px; }
+  .toolbar .nav strong { font-size:10px; }
+  .ics-export-button, .history-open-button { min-height:64px; }
+  .ics-export-copy strong { font-size:11px; }
+  .ics-export-copy small { font-size:9px; }
+  .bottom-dock .dock-item { padding-left:2px; padding-right:2px; }
+  .bottom-dock .dock-label { font-size:8px; }
+}

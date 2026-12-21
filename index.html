@@ -3,42 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Расписание занятий групп ЭБ-5-23-01 и ЭБ-5-23-02 Президентской академии в Санкт-Петербурге.">
+  <meta name="description" content="Учебный календарь: Экономическая безопасность · РАНХиГС СПб.">
   <meta name="theme-color" content="#071B17">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Расписание">
-  <title>Расписание · Экономическая безопасность</title>
+  <title>Учебный календарь · Экономическая безопасность · РАНХиГС СПб</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="top">
-      <a class="brand" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer" aria-label="Официальное расписание РАНХиГС">
+      <a class="brand brand-centered" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer" aria-label="Официальное расписание РАНХиГС">
         <span class="brand-emblem" aria-hidden="true"><img src="./assets/site-emblem.jpg" alt=""></span>
         <span class="brand-copy">
           <strong>УЧЕБНЫЙ КАЛЕНДАРЬ</strong>
-          <small>Экономическая безопасность · Санкт-Петербург</small>
+          <small>Экономическая безопасность · РАНХиГС СПб</small>
         </span>
       </a>
-      <div class="top-actions">
-        <span class="top-caption">ЭБ-5-23-01 <i></i> ЭБ-5-23-02</span>
-        <button id="deviceToggle" class="mode-toggle" type="button" aria-pressed="false">Вид: Авто</button>
-        <a class="source" href="https://spb.ranepa.ru/raspisanie/ekonomicheskaya-bezopasnost-eb-5-23-01-eb-5-23-02/" target="_blank" rel="noreferrer">Официальный источник <span aria-hidden="true">↗</span></a>
-      </div>
     </header>
 
     <main>
       <section class="schedule-section" aria-label="Календарь расписания">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">ВАШ УЧЕБНЫЙ ПЛАН</p>
-            <h2>Календарь</h2>
-          </div>
-
-        </div>
-
         <div id="sessionNotice" class="session-notice" hidden></div>
 
         <div class="calendar-panel">
@@ -48,7 +35,6 @@
               <button id="prev" class="outline nav-arrow" type="button" aria-label="Предыдущий период">←</button>
               <strong id="periodTitle">Загрузка…</strong>
               <button id="next" class="outline nav-arrow" type="button" aria-label="Следующий период">→</button>
-              <button id="today" class="today" type="button">Сегодня</button>
             </div>
             <div class="actions">
               <label class="select-wrap">
@@ -59,7 +45,6 @@
                   <option value="ЭБ-5-23-02">ЭБ-5-23-02</option>
                 </select>
               </label>
-              <button id="ics" class="primary" type="button"><span aria-hidden="true">↓</span> Экспорт .ics</button>
             </div>
           </div>
           <div id="calendar" class="calendar"></div>
@@ -70,6 +55,13 @@
             <span><i class="legend-dot weekend"></i> Выходной день</span>
             <span class="legend-note">Время — московское</span>
           </div>
+        </div>
+        <div class="ics-launch">
+          <button id="ics" class="ics-export-button" type="button">
+            <span class="ics-export-icon" aria-hidden="true">↓</span>
+            <span class="ics-export-copy"><strong>Экспорт расписания</strong><small>Добавить занятия в календарь устройства · ICS</small></span>
+            <span class="ics-export-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
       </section>
 
@@ -108,6 +100,9 @@
       </button>
       <button class="dock-item view active" data-view="week" type="button" role="tab" aria-pressed="true">
         <span class="dock-icon" aria-hidden="true">▤</span><span class="dock-label">Неделя</span>
+      </button>
+      <button id="deviceToggle" class="dock-item device-dock-item" type="button" aria-pressed="false" aria-label="Изменить режим отображения">
+        <span class="dock-icon" aria-hidden="true">▣</span><span id="deviceToggleLabel" class="dock-label">Вид: Авто</span>
       </button>
     </nav>
     <footer>
