@@ -515,9 +515,9 @@ body { padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
 .toolbar .nav strong { min-width:0; flex:1; text-align:center; }
 .toolbar .nav-arrow { width:42px; height:42px; flex:0 0 42px; }
 .toolbar .actions { width:100%; justify-content:space-between; }
-.ics-launch { display:flex; width:100%; margin:16px 0 0; }
+.ics-launch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; margin:16px 0 0; }
 .ics-export-button {
-  display:flex; align-items:center; gap:13px; width:100%; min-height:68px;
+  display:flex; align-items:center; gap:13px; width:100%; min-width:0; min-height:68px;
   padding:13px 17px; text-align:left; border:1px solid rgba(224,199,131,.72);
   border-radius:15px; color:#17251C;
   background:linear-gradient(110deg,#B4934E,#D1B66F 52%,#B4934E);
@@ -533,6 +533,8 @@ body { padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
 .ics-export-copy strong { font-size:12px; font-weight:800; }
 .ics-export-copy small { color:#354335; font-size:10px; line-height:1.4; }
 .ics-export-arrow { font-size:17px; opacity:.72; }
+.ics-export-button .ics-export-copy strong { line-height:1.3; }
+@media(max-width:420px) { .ics-launch { gap:7px; } .ics-export-button { gap:7px; padding:10px 8px; } .ics-export-icon { width:30px; height:30px; flex-basis:30px; font-size:18px; } .ics-export-copy strong { font-size:10px; } .ics-export-copy small { font-size:8px; } }
 .history-launch { margin:13px 0 8px; }
 .history-open-button { width:100%; min-height:68px; }
 .bottom-dock { grid-template-columns:repeat(5,minmax(0,1fr)); }

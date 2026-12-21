@@ -198,9 +198,34 @@ function move(n) {
     render();
 }
 
-function exportICS() {
-    const events = shownEvents().filter(e => e.start && e.start.includes(':'));
-    if (!events.length) { alert('Нет событий с корректным временем для экспорта.'); return; }
+function exportICS(period) {
+    const rangeStart = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+    const rangeEnd = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 0);
+    let filePrefix;
+
+    if (period === 'week') {
+        rangeStart.setTime(cursor.getTime());
+        rangeStart.setHours(0, 0, 0, 0);
+        rangeStart.setDate(rangeStart.getDate() - (rangeStart.getDay() + 6) % 7);
+        rangeEnd.setTime(rangeStart.getTime());
+        rangeEnd.setDate(rangeEnd.getDate() + 5);
+        filePrefix = 'ranepa-week-' + dateKey(rangeStart);
+    } else {
+        filePrefix = 'ranepa-month-' + rangeStart.getFullYear() + '-' + String(rangeStart.getMonth() + 1).padStart(2, '0');
+    }
+
+    const startKey = dateKey(rangeStart);
+    const endKey = dateKey(rangeEnd);
+    const events = shownEvents().filter(e =>
+        e.date >= startKey &&
+        e.date <= endKey &&
+        parseDate(e.date).getDay() !== 0 &&
+        e.start && /^\d{1,2}:\d{2}$/.test(e.start)
+    );
+    if (!events.length) {
+        alert('В выбранном периоде нет событий с корректным временем для экспорта.');
+        return;
+    }
 
     const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RANEPA Schedule//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -208,17 +233,21 @@ function exportICS() {
     events.forEach(e => {
         const dt = e.date.replaceAll('-', '');
         const [sh, sm] = e.start.split(':');
-        const [eh, em] = (e.end || e.start).split(':');
-        const desc = `Преподаватель: ${e.teacher || 'не указан'}\nАудитория: ${e.room || 'не указана'}\nГруппа: ${e.groups || ''}`;
+        const [eh, em] = (e.end && /^\d{1,2}:\d{2}$/.test(e.end) ? e.end : e.start).split(':');
+        const room = String(e.room || '').trim();
+        const isOnline = /сдо|дистанц|онлайн|online|zoom|teams/i.test(room);
+        const summary = room && !isOnline ? e.subject + ' — ауд. ' + room : e.subject;
+        const location = isOnline ? 'СДО' : room ? 'Аудитория ' + room : 'Аудитория не указана';
+        const desc = 'Преподаватель: ' + (e.teacher || 'не указан') + '\nАудитория: ' + (room || 'не указана') + '\nГруппа: ' + (e.groups || '');
         lines.push(
             'BEGIN:VEVENT',
-            `UID:${dt}-${sh}${sm}-${encodeURIComponent(e.subject)}@ranepa-schedule`,
-            `DTSTAMP:${stamp(new Date())}`,
-            `DTSTART;TZID=Europe/Moscow:${dt}T${sh}${sm}00`,
-            `DTEND;TZID=Europe/Moscow:${dt}T${eh}${em}00`,
-            `SUMMARY:${icsEscape(e.subject)}`,
-            `LOCATION:${icsEscape(e.room || '')}`,
-            `DESCRIPTION:${icsEscape(desc)}`,
+            'UID:' + dt + '-' + sh + sm + '-' + encodeURIComponent(e.subject) + '@ranepa-schedule',
+            'DTSTAMP:' + stamp(new Date()),
+            'DTSTART;TZID=Europe/Moscow:' + dt + 'T' + sh.padStart(2, '0') + sm + '00',
+            'DTEND;TZID=Europe/Moscow:' + dt + 'T' + eh.padStart(2, '0') + em + '00',
+            'SUMMARY:' + icsEscape(summary),
+            'LOCATION:' + icsEscape(location),
+            'DESCRIPTION:' + icsEscape(desc),
             'END:VEVENT'
         );
     });
@@ -227,7 +256,7 @@ function exportICS() {
     const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = mode === 'session' ? 'ranepa-session.ics' : 'ranepa-schedule.ics';
+    a.download = filePrefix + '.ics';
     a.click();
     URL.revokeObjectURL(a.href);
 }
@@ -235,9 +264,9 @@ function exportICS() {
 function icsEscape(s) {
     return String(s)
         .replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
         .replace(/,/g, '\\,')
-        .replace(/;/g, '\\;')
-        .replace(/\n/g, '\\n');
+        .replace(/;/g, '\\;');
 }
 
 // === Обработчики событий ===
@@ -250,7 +279,8 @@ document.querySelectorAll('.view').forEach(b => b.addEventListener('click', () =
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
 $('#group').onchange = render;
-$('#ics').onclick = exportICS;
+$('#icsMonth').onclick = () => exportICS('month');
+$('#icsWeek').onclick = () => exportICS('week');
 
 $('#classesMode').onclick = () => setMode('classes');
 $('#sessionMode').onclick = () => setMode('session');
