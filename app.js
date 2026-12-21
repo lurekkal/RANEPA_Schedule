@@ -21,8 +21,9 @@ function sameDay(a, b) { return dateKey(a) === dateKey(b); }
 function currentData() { return mode === 'session' ? sessionData : data; }
 
 function shownEvents() {
+    const group = $('#group')?.value || 'all';
     return (currentData().events || [])
-        .filter(e => (e.groups || '').includes('ЭБ-5-23-01'))
+        .filter(e => group === 'all' || (e.groups || '').includes(group))
         .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 }
 
@@ -274,6 +275,7 @@ document.querySelectorAll('.view').forEach(b => b.addEventListener('click', () =
     render();
 }));
 
+$('#group').addEventListener('change', render);
 $('#prev').onclick = () => move(-1);
 $('#next').onclick = () => move(1);
 $('#icsMonth').onclick = () => exportICS('month');
