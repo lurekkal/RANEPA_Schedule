@@ -41,10 +41,6 @@ function setStatus() {
             ? (m.check_summary || 'Проверка расписания — Ошибка проверки')
             : (m.check_summary || (m.last_checked ? 'Источник проверен' : 'Ожидается первая проверка'));
     }
-    $('#changeText').textContent = m.last_changed
-        ? `${new Date(m.last_changed).toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' })} (МСК). ${m.change_summary || 'Обнаружено изменение расписания.'}`
-        : 'Изменения пока не зафиксированы. Дата появится после первого отличия от предыдущей версии.';
-
     // История хранится скриптом в data.meta.history.
     // data.history оставлен как запасной вариант для старых JSON-файлов.
     const hist = data.meta?.history || data.history || [];
@@ -256,7 +252,6 @@ $('#next').onclick = () => move(1);
 $('#today').onclick = () => { cursor = new Date(); cursor.setHours(0, 0, 0, 0); render(); };
 $('#group').onchange = render;
 $('#ics').onclick = exportICS;
-$('#refreshBtn').onclick = () => loadData(true);
 
 $('#classesMode').onclick = () => setMode('classes');
 $('#sessionMode').onclick = () => setMode('session');
