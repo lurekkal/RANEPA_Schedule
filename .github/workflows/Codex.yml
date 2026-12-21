@@ -1,0 +1,89 @@
+name: Codex - RANEPA Schedule Redesign
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Задача для Codex"
+        required: true
+        type: string
+        default: "Полностью переработай интерфейс RANEPA Schedule в стиле формы Таможенной службы РФ: тёмно-зелёная палитра, изумрудные поверхности, сдержанные золотые акценты. Сохрани всю существующую функциональность."
+
+permissions:
+  contents: write
+
+jobs:
+  codex:
+    name: Run Codex
+    runs-on: ubuntu-latest
+
+    if: github.ref != 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run OpenAI Codex
+        uses: openai/codex-action@v1.16
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":workspace"
+          safety-strategy: drop-sudo
+          prompt: |
+            You are working on the RANEPA Schedule project.
+
+            TASK:
+            ${{ inputs.task }}
+
+            REQUIREMENTS:
+            1. Inspect the complete project structure before editing.
+            2. Read existing project instructions and README.
+            3. Preserve all existing functionality.
+            4. Do not remove schedule, session, calendar,
+               group switching, history or ICS export.
+            5. Preserve automatic schedule and session updates.
+            6. Keep the website responsive on mobile and desktop.
+            7. Use the existing project architecture where possible.
+            8. Do not introduce unnecessary dependencies.
+            9. Validate changed JavaScript, Python and JSON files.
+            10. Do not modify GitHub Actions secrets or credentials.
+            11. Do not modify the main branch directly.
+            12. Summarize all changes and validation results.
+
+      - name: Validate project
+        run: |
+          python -m compileall -q scripts
+
+          for file in data/*.json; do
+            [ -f "$file" ] || continue
+            python -m json.tool "$file" > /dev/null
+          done
+
+          if [ -f app.js ]; then
+            node --check app.js
+          fi
+
+          git diff --check
+
+      - name: Commit and push changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          git commit -m "Redesign: customs green and gold interface"
+
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" \
+            push origin "HEAD:${GITHUB_REF_NAME}"
