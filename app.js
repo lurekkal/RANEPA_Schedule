@@ -22,6 +22,7 @@ function currentData() { return mode === 'session' ? sessionData : data; }
 
 function shownEvents() {
     return (currentData().events || [])
+        .filter(e => (e.groups || '').includes('ЭБ-5-23-01'))
         .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 }
 
