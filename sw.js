@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v9-six-day-calendar';
+const CACHE_NAME = 'ranepa-schedule-v10-history-dialog';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
