@@ -462,7 +462,7 @@ body { padding-bottom:calc(94px + env(safe-area-inset-bottom)); }
 .bottom-dock {
   position:fixed; z-index:50; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
   transform:translateX(-50%); width:min(680px,calc(100% - 32px));
-  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px;
   padding:7px; border:1px solid rgba(197,164,90,.32); border-radius:18px;
   background:rgba(7,27,22,.94); backdrop-filter:blur(20px);
   box-shadow:0 14px 42px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.035);
