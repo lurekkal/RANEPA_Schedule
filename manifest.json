@@ -1,22 +1,22 @@
 {
   "name": "Расписание ЭБ-5-23-01/02",
   "short_name": "Расписание",
-  "description": "Расписание занятий группы ЭБ-5-23-01/02 РАНХиГС СПб",
+  "description": "Учебный календарь групп ЭБ-5-23-01 и ЭБ-5-23-02 Президентской академии в Санкт-Петербурге",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#071B17",
-  "theme_color": "#092D27",
+  "theme_color": "#071B17",
   "orientation": "any",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23092D27'/%3E%3Cpath d='M96 24 156 52v44c0 38-24 60-60 76-36-16-60-38-60-76V52z' fill='none' stroke='%23C5A45A' stroke-width='8'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='76' font-weight='bold' fill='%23F1F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23071B17'/%3E%3Cpath d='M96 24 156 52v44c0 38-24 60-60 76-36-16-60-38-60-76V52z' fill='none' stroke='%23C5A45A' stroke-width='8'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='76' font-weight='bold' fill='%23F0F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23092D27'/%3E%3Cpath d='M256 64 416 136v116c0 102-64 160-160 200-96-40-160-98-160-200V136z' fill='none' stroke='%23C5A45A' stroke-width='20'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='205' font-weight='bold' fill='%23F1F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23071B17'/%3E%3Cpath d='M256 64 416 136v116c0 102-64 160-160 200-96-40-160-98-160-200V136z' fill='none' stroke='%23C5A45A' stroke-width='20'/%3E%3Ctext x='50%25' y='57%25' font-family='Arial' font-size='205' font-weight='bold' fill='%23F0F2EC' text-anchor='middle'%3EР%3C/text%3E%3C/svg%3E",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

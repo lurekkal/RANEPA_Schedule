@@ -172,23 +172,32 @@ function move(n) {
 }
 
 function exportICS() {
-    const events = shownEvents().filter(e => e.start && e.start.includes(':'));
+    const events = shownEvents().filter(e => /^\d{1,2}:\d{2}$/.test(e.start || ''));
     if (!events.length) { alert('Нет событий с корректным временем для экспорта.'); return; }
 
+    const pad = value => String(value).padStart(2, '0');
     const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//RANEPA Schedule//RU', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//RANEPA Schedule//RU',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:' + icsEscape(mode === 'session' ? 'Сессия РАНХиГС' : 'Расписание РАНХиГС')
+    ];
 
     events.forEach(e => {
         const dt = e.date.replaceAll('-', '');
-        const [sh, sm] = e.start.split(':');
-        const [eh, em] = (e.end || e.start).split(':');
-        const desc = `Преподаватель: ${e.teacher || 'не указан'}\nАудитория: ${e.room || 'не указана'}\nГруппа: ${e.groups || ''}`;
+        const [sh, sm] = e.start.split(':').map(Number);
+        const endParts = (e.end || e.start).split(':').map(Number);
+        const [eh, em] = endParts;
+        const desc = `Преподаватель: ${e.teacher || 'не указан'}\nТип: ${e.type || 'не указан'}\nГруппа: ${e.groups || ''}`;
         lines.push(
             'BEGIN:VEVENT',
-            `UID:${dt}-${sh}${sm}-${encodeURIComponent(e.subject)}@ranepa-schedule`,
+            `UID:${dt}-${pad(sh)}${pad(sm)}-${encodeURIComponent(e.subject)}-${encodeURIComponent(e.groups || '')}@ranepa-schedule`,
             `DTSTAMP:${stamp(new Date())}`,
-            `DTSTART;TZID=Europe/Moscow:${dt}T${sh}${sm}00`,
-            `DTEND;TZID=Europe/Moscow:${dt}T${eh}${em}00`,
+            `DTSTART;TZID=Europe/Moscow:${dt}T${pad(sh)}${pad(sm)}00`,
+            `DTEND;TZID=Europe/Moscow:${dt}T${pad(eh)}${pad(em)}00`,
             `SUMMARY:${icsEscape(e.subject)}`,
             `LOCATION:${icsEscape(e.room || '')}`,
             `DESCRIPTION:${icsEscape(desc)}`,
@@ -197,14 +206,15 @@ function exportICS() {
     });
     lines.push('END:VCALENDAR');
 
-    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = mode === 'session' ? 'ranepa-session.ics' : 'ranepa-schedule.ics';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-
 function icsEscape(s) {
     return String(s)
         .replace(/\\/g, '\\\\')
@@ -256,7 +266,7 @@ $('#deviceToggle').onclick = () => {
 
 async function loadData(force = false) {
     try {
-        const r = await fetch('data/schedule.json' + (force ? '?t=' + Date.now() : ''), { cache: 'no-store' });
+        const r = await fetch('./data/schedule.json' + (force ? '?t=' + Date.now() : ''), { cache: 'no-store' });
         if (!r.ok) throw Error('schedule.json not found');
         data = await r.json();
         localStorage.setItem('ranepa_schedule_backup', JSON.stringify(data));
@@ -280,7 +290,7 @@ async function loadData(force = false) {
 
 async function loadSession() {
     try {
-        const r = await fetch('data/session.json?t=' + Date.now(), { cache: 'no-store' });
+        const r = await fetch('./data/session.json?t=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) throw Error('Файл data/session.json пока не создан');
         sessionData = await r.json();
         if (!Array.isArray(sessionData.events)) throw Error('В session.json отсутствует массив events');

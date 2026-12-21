@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ranepa-schedule-v3-customs-green-gold';
+const CACHE_NAME = 'ranepa-schedule-v4-reliability';
 const BASE_URL = new URL('./', self.registration.scope);
 const STATIC_ASSETS = [
   './',
@@ -11,18 +11,20 @@ const STATIC_ASSETS = [
 ].map(path => new URL(path, BASE_URL).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(STATIC_ASSETS))
-      .catch(error => console.warn('Не все ресурсы попали в кэш:', error))
-  );
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(STATIC_ASSETS.map(async url => {
+      try { await cache.add(url); }
+      catch (error) { console.warn('Не удалось кэшировать ресурс:', url, error); }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith('ranepa-schedule-') && key !== CACHE_NAME).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -49,8 +51,15 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(event.request);
-    if (cached) return cached;
-    return fetch(event.request);
+    try {
+      const response = await fetch(event.request);
+      if (response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, response.clone());
+      }
+      return response;
+    } catch {
+      return (await caches.match(event.request)) || Response.error();
+    }
   })());
 });
